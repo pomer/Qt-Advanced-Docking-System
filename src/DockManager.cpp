@@ -122,9 +122,9 @@ struct DockManagerPrivate
 	CDockFocusController* FocusController = nullptr;
     CDockWidget* CentralWidget = nullptr;
     bool IsLeavingMinimized = false;
-	Qt::ToolButtonStyle ToolBarStyleDocked = Qt::ToolButtonIconOnly;
+    Qt::ToolButtonStyle ToolBarStyleDocked = Qt::ToolButtonTextUnderIcon;
 	Qt::ToolButtonStyle ToolBarStyleFloating = Qt::ToolButtonTextUnderIcon;
-	QSize ToolBarIconSizeDocked = QSize(16, 16);
+    QSize ToolBarIconSizeDocked = QSize(24, 24);
 	QSize ToolBarIconSizeFloating = QSize(24, 24);
 	CDockWidget::DockWidgetFeatures LockedDockWidgetFeatures;
 	QSharedPointer<ads::CDockComponentsFactory> ComponentFactory {ads::CDockComponentsFactory::factory()};
