@@ -33,7 +33,6 @@
 #include "DockManager.h"
 
 #include <algorithm>
-#include <iostream>
 
 #include <QMainWindow>
 #include <QList>
@@ -213,11 +212,13 @@ void DockManagerPrivate::loadStylesheet()
 #endif
     FileName += ".css";
 	QFile StyleSheetFile(FileName);
-	StyleSheetFile.open(QIODevice::ReadOnly);
-	QTextStream StyleSheetStream(&StyleSheetFile);
-	Result = StyleSheetStream.readAll();
-	StyleSheetFile.close();
-	_this->setStyleSheet(Result);
+    if (StyleSheetFile.open(QIODevice::ReadOnly))
+    {
+        QTextStream StyleSheetStream(&StyleSheetFile);
+        Result = StyleSheetStream.readAll();
+        StyleSheetFile.close();
+        _this->setStyleSheet(Result);
+    }
 }
 
 
@@ -417,6 +418,7 @@ void DockManagerPrivate::restoreDockAreasIndices()
     		}
     	}
     }
+    Q_UNUSED(Count);
 }
 
 //============================================================================
