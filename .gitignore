@@ -10,6 +10,7 @@ Makefile
 *.dll
 *.a
 build*
+ads_version.h
 
 # IDEs
 .idea
@@ -387,3 +388,4 @@ FodyWeavers.xsd
 /Settings.ini
 .vscode/settings.json
 /.settings
+*.orig
